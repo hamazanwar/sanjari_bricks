@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IndusCore — Hollow Bricks &amp; Heavy Vehicle Services</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#6b38d4",
+          "primary-container": "#8455ef",
+          "on-primary": "#ffffff",
+          secondary: "#4648d4",
+          background: "#f8f9ff",
+          "on-surface": "#121c2a",
+          "on-surface-variant": "#494454",
+          "surface": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "surface-container": "#e6eeff",
+          "surface-container-high": "#dee9fc",
+          "outline-variant": "#cbc3d7",
+          "outline": "#7b7486",
+        },
+        fontFamily: {
+          display: ["Space Grotesk", "Inter", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+        maxWidth: { "container-max": "1280px" },
+        spacing: { gutter: "24px" },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #f8f9ff; color: #121c2a; }
+  h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  /* Blueprint dot grid, used sparingly behind the hero */
+  .blueprint-grid {
+    background-image: radial-gradient(circle at 1.5px 1.5px, rgba(107,56,212,0.14) 1.5px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  /* Signature: dashed "site line" that threads through the page */
+  .site-line {
+    position: relative;
+  }
+  .site-line::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background-image: repeating-linear-gradient(to bottom, #cbc3d7 0, #cbc3d7 8px, transparent 8px, transparent 16px);
+    opacity: 0.6;
+  }
+
+  .nav-link { position: relative; }
+  .nav-link.active { color: #6b38d4; }
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 2px;
+    background: #6b38d4;
+    border-radius: 2px;
+  }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Road divider with a traveling truck — signature element on the Gallery CTA */
+  .road {
+    position: relative;
+    height: 3px;
+    background-image: repeating-linear-gradient(to right, #ffffff 0, #ffffff 14px, transparent 14px, transparent 26px);
+    opacity: 0.9;
+  }
+  .road-truck {
+    position: absolute;
+    top: -13px;
+    animation: drive 7s linear infinite;
+  }
+  @keyframes drive {
+    0% { left: -5%; }
+    100% { left: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .road-truck { animation: none; left: 40%; }
+  }
+
+  .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+  .card-lift:hover { transform: translateY(-6px); box-shadow: 0px 20px 40px rgba(107,56,212,0.12); }
+
+  .accordion-content { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .accordion-content.active { max-height: 300px; }
+
+  #mobile-menu { transition: max-height .3s ease, opacity .3s ease; }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- ===================== NAV ===================== -->
+<header class="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-md shadow-[0px_6px_24px_rgba(31,41,55,0.05)]">
+  <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20">
+    <a href="#home" class="font-display font-bold text-xl tracking-tight text-primary flex items-center gap-2">
+      <span class="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center text-sm">IC</span>
+      INDUSCORE
+    </a>
+    <nav class="hidden md:flex gap-10 items-center">
+      <a data-nav="home" href="#home" class="nav-link text-sm font-semibold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">Home</a>
+      <a data-nav="about" href="#about" class="nav-link text-sm font-semibold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">About</a>
+      <a data-nav="products" href="#products" class="nav-link text-sm font-semibold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">Products</a>
+      <a data-nav="services" href="#services" class="nav-link text-sm font-semibold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">Services</a>
+      <a data-nav="contact" href="#contact" class="nav-link text-sm font-semibold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">Contact</a>
+    </nav>
+    <a href="#contact" class="hidden md:inline-flex bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-secondary transition-colors">Get a Quote</a>
+    <button id="menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low text-primary" aria-label="Toggle menu" aria-expanded="false">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 opacity-0 bg-white border-t border-outline-variant/40">
+    <nav class="flex flex-col px-gutter py-4 gap-1">
+      <a data-nav="home" href="#home" class="mobile-nav-link py-3 font-semibold text-on-surface">Home</a>
+      <a data-nav="about" href="#about" class="mobile-nav-link py-3 font-semibold text-on-surface">About</a>
+      <a data-nav="products" href="#products" class="mobile-nav-link py-3 font-semibold text-on-surface">Products</a>
+      <a data-nav="services" href="#services" class="mobile-nav-link py-3 font-semibold text-on-surface">Services</a>
+      <a data-nav="contact" href="#contact" class="mobile-nav-link py-3 font-semibold text-on-surface">Contact</a>
+      <a href="#contact" class="mt-2 text-center bg-primary text-white font-semibold px-5 py-3 rounded-lg">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<section id="home" class="pt-20 relative overflow-hidden">
+  <div class="absolute inset-0 blueprint-grid opacity-70 -z-10"></div>
+  <div class="max-w-container-max mx-auto px-gutter grid md:grid-cols-2 gap-12 items-center py-20 md:py-32">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-primary/15 text-primary text-xs font-bold uppercase tracking-widest mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Industrial Grade Since Day One
+      </span>
+      <h1 class="font-display text-4xl md:text-6xl font-bold text-on-surface leading-[1.08] mb-6">
+        Strong Bricks.<br/>Reliable <span class="text-primary">Logistics.</span>
+      </h1>
+      <p class="text-lg text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+        IndusCore supplies premium hollow bricks and runs a dependable fleet of heavy vehicles — everything a construction site needs, from the material to the machine that moves it.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#products" class="bg-primary text-white font-semibold px-7 py-4 rounded-xl hover:bg-secondary hover:-translate-y-0.5 transition-all shadow-[0px_14px_30px_rgba(107,56,212,0.22)] flex items-center gap-2">
+          Explore Products <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+        <a href="#contact" class="border border-outline-variant text-on-surface font-semibold px-7 py-4 rounded-xl hover:bg-surface-container-low hover:border-primary/40 transition-all">
+          Contact Us
+        </a>
+      </div>
+      <div class="flex gap-8 mt-10 pt-8 border-t border-outline-variant/50">
+        <div><p class="font-display text-2xl font-bold text-primary">15+</p><p class="text-sm text-on-surface-variant">Years in business</p></div>
+        <div><p class="font-display text-2xl font-bold text-primary">10k+</p><p class="text-sm text-on-surface-variant">Bricks / day capacity</p></div>
+        <div><p class="font-display text-2xl font-bold text-primary">24/7</p><p class="text-sm text-on-surface-variant">Fleet availability</p></div>
+      </div>
+    </div>
+    <div class="reveal relative">
+      <svg viewBox="0 0 480 400" class="w-full h-auto">
+        <ellipse cx="240" cy="360" rx="200" ry="20" fill="#e6eeff"/>
+        <!-- brick stack, cartoon style -->
+        <g transform="translate(60,180)">
+          <rect x="0" y="90" width="150" height="55" rx="8" fill="#8455ef"/>
+          <rect x="18" y="105" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="60" y="105" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="102" y="105" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="15" y="45" width="150" height="55" rx="8" fill="#6b38d4"/>
+          <rect x="33" y="60" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="75" y="60" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="117" y="60" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="0" y="0" width="150" height="55" rx="8" fill="#4648d4"/>
+          <rect x="18" y="15" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="60" y="15" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+          <rect x="102" y="15" width="28" height="25" rx="4" fill="#f8f9ff" opacity="0.5"/>
+        </g>
+        <!-- little crane / hook -->
+        <g transform="translate(260,40)">
+          <line x1="0" y1="0" x2="0" y2="220" stroke="#494454" stroke-width="5" stroke-linecap="round"/>
+          <line x1="0" y1="10" x2="150" y2="10" stroke="#494454" stroke-width="5" stroke-linecap="round"/>
+          <line x1="150" y1="10" x2="150" y2="90" stroke="#7b7486" stroke-width="4" stroke-dasharray="6 6"/>
+          <circle cx="150" cy="98" r="9" fill="#6b38d4"/>
+        </g>
+        <!-- sun accent -->
+        <circle cx="410" cy="60" r="26" fill="#8455ef" opacity="0.18"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="py-20 md:py-28 bg-white border-t border-outline-variant/30">
+  <div class="max-w-container-max mx-auto px-gutter grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal order-2 md:order-1">
+      <svg viewBox="0 0 480 360" class="w-full h-auto">
+        <rect x="20" y="30" width="440" height="300" rx="18" fill="#eff4ff"/>
+        <rect x="60" y="200" width="90" height="110" rx="6" fill="#8455ef"/>
+        <rect x="170" y="150" width="90" height="160" rx="6" fill="#6b38d4"/>
+        <rect x="280" y="180" width="90" height="130" rx="6" fill="#4648d4"/>
+        <circle cx="400" cy="90" r="34" fill="#ffffff" stroke="#cbc3d7" stroke-width="3"/>
+        <path d="M388 90 l8 8 l16 -18" stroke="#6b38d4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#7b7486" stroke-width="3" stroke-linecap="round">
+          <line x1="90" y1="200" x2="90" y2="175"/>
+          <line x1="220" y1="150" x2="220" y2="120"/>
+        </g>
+      </svg>
+    </div>
+    <div class="reveal order-1 md:order-2">
+      <span class="text-primary text-xs font-bold uppercase tracking-widest">About IndusCore</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-surface mt-3 mb-6">Built on quality, delivered on time</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-6">
+        We manufacture high-strength hollow bricks under strict quality control, and run our own fleet of JCBs and Eicher trucks so materials arrive exactly when a site needs them. Two capabilities, one dependable operation.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2">verified</span>
+          <div><p class="font-semibold text-on-surface">Quality materials</p><p class="text-sm text-on-surface-variant">Consistent, tested, durable</p></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2">local_shipping</span>
+          <div><p class="font-semibold text-on-surface">Reliable fleet</p><p class="text-sm text-on-surface-variant">On-time, every time</p></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2">history</span>
+          <div><p class="font-semibold text-on-surface">Years of experience</p><p class="text-sm text-on-surface-variant">Trusted across projects</p></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2">support_agent</span>
+          <div><p class="font-semibold text-on-surface">Customer-focused</p><p class="text-sm text-on-surface-variant">Real people, real answers</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section id="products" class="py-20 md:py-28 bg-background">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="text-primary text-xs font-bold uppercase tracking-widest">Products</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-surface mt-3">Materials built for the job</h2>
+      <p class="text-on-surface-variant mt-3">Precision-engineered blocks for every architectural demand.</p>
+    </div>
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="py-20 md:py-28 bg-white border-t border-outline-variant/30">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="text-primary text-xs font-bold uppercase tracking-widest">Services</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-surface mt-3">Machines and muscle, on call</h2>
+      <p class="text-on-surface-variant mt-3">Excavation, hauling, and site work handled by our own crew.</p>
+    </div>
+    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+
+  <!-- Explore Gallery CTA / signature road -->
+  <div class="max-w-container-max mx-auto px-gutter mt-16 reveal">
+    <a href="#gallery" class="block rounded-3xl bg-gradient-to-r from-primary to-secondary p-10 md:p-14 text-center relative overflow-hidden group">
+      <p class="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">Want to see our work?</p>
+      <h3 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">Explore Our Gallery</h3>
+      <p class="text-white/85 max-w-md mx-auto mb-8">Take a look at our construction materials, equipment, and work in action.</p>
+      <span class="inline-flex items-center gap-2 bg-white text-primary font-semibold px-6 py-3 rounded-lg group-hover:-translate-y-0.5 transition-transform">
+        Explore Gallery <span class="material-symbols-outlined text-lg">arrow_downward</span>
+      </span>
+      <div class="mt-10 road max-w-md mx-auto relative">
+        <span class="road-truck material-symbols-outlined text-white text-2xl">local_shipping</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery" class="py-20 md:py-28 bg-background">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="text-primary text-xs font-bold uppercase tracking-widest">Gallery</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-surface mt-3">Materials &amp; machines</h2>
+      <p class="text-on-surface-variant mt-3">A friendly look at what we make and what we run.</p>
+    </div>
+    <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="py-20 md:py-28 bg-white border-t border-outline-variant/30">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="text-primary text-xs font-bold uppercase tracking-widest">Contact</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-surface mt-3">Let's talk about your site</h2>
+      <p class="text-on-surface-variant mt-3">Reach out for pricing, availability, or a same-week site visit.</p>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-5">
+        <div class="bg-background rounded-xl border border-outline-variant p-6 flex items-start gap-4 card-lift">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2.5">phone</span>
+          <div><p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Phone</p><p class="font-semibold">+1 (555) 123-4567</p></div>
+        </div>
+        <a href="https://wa.me/15559876543" class="bg-background rounded-xl border border-outline-variant p-6 flex items-start gap-4 card-lift">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2.5">chat</span>
+          <div><p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">WhatsApp</p><p class="font-semibold">+1 (555) 987-6543</p></div>
+        </a>
+        <div class="bg-background rounded-xl border border-outline-variant p-6 flex items-start gap-4 card-lift">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2.5">mail</span>
+          <div><p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Email</p><p class="font-semibold break-all">inquiries@induscore.com</p></div>
+        </div>
+        <div class="bg-background rounded-xl border border-outline-variant p-6 flex items-start gap-4 card-lift sm:col-span-2 lg:col-span-1">
+          <span class="material-symbols-outlined text-primary bg-surface-container-low rounded-lg p-2.5">location_on</span>
+          <div><p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Office</p><p class="font-semibold">100 Industrial Parkway, Suite 400<br/>Tech Hub District, TH 10293</p></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 bg-background rounded-2xl border border-outline-variant p-8 lg:p-10">
+        <h3 class="font-display text-xl font-bold mb-6">Send an inquiry</h3>
+        <form class="space-y-5" onsubmit="event.preventDefault(); this.reset(); document.getElementById('form-success').classList.remove('hidden');">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2" for="name">Name</label>
+              <input class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all" id="name" required type="text"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2" for="phone">Phone</label>
+              <input class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all" id="phone" type="tel"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2" for="email">Email</label>
+            <input class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all" id="email" required type="email"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2" for="need">What do you need?</label>
+            <select class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all" id="need">
+              <option>Hollow bricks / materials</option>
+              <option>JCB excavation</option>
+              <option>Eicher truck / transport</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2" for="message">Message</label>
+            <textarea class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all resize-none" id="message" required rows="4"></textarea>
+          </div>
+          <button class="w-full bg-primary text-white font-semibold px-6 py-4 rounded-lg hover:bg-secondary hover:-translate-y-0.5 transition-all flex justify-center items-center gap-2" type="submit">
+            Get a Quote <span class="material-symbols-outlined text-lg">send</span>
+          </button>
+          <p id="form-success" class="hidden text-center text-sm text-primary font-medium">Thanks — we'll get back to you shortly.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-surface-container-low border-t border-outline-variant/40 pt-16 pb-8">
+  <div class="max-w-container-max mx-auto px-gutter grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <span class="font-display font-bold text-xl text-on-surface flex items-center gap-2 mb-4">
+        <span class="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center text-sm">IC</span>
+        INDUSCORE
+      </span>
+      <p class="text-on-surface-variant max-w-sm mb-6">Premium hollow bricks and heavy vehicle services for demanding construction projects.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">photo_camera</span></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">chat</span></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">mail</span></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-wider text-on-surface mb-4">Navigate</h4>
+      <ul class="space-y-3 text-on-surface-variant">
+        <li><a href="#home" class="hover:text-primary transition-colors">Home</a></li>
+        <li><a href="#about" class="hover:text-primary transition-colors">About</a></li>
+        <li><a href="#products" class="hover:text-primary transition-colors">Products</a></li>
+        <li><a href="#services" class="hover:text-primary transition-colors">Services</a></li>
+        <li><a href="#gallery" class="hover:text-primary transition-colors">Gallery</a></li>
+        <li><a href="#contact" class="hover:text-primary transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-wider text-on-surface mb-4">Contact</h4>
+      <ul class="space-y-3 text-on-surface-variant text-sm">
+        <li>+1 (555) 123-4567</li>
+        <li>inquiries@induscore.com</li>
+        <li>100 Industrial Parkway, Suite 400<br/>Tech Hub District, TH 10293</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-gutter mt-12 pt-6 border-t border-outline-variant/40 text-sm text-on-surface-variant">
+    © 2026 IndusCore Industrial. Precision in Manufacturing &amp; Service.
+  </div>
+</footer>
+
+<script>
+/* ---------- Illustration library (flat cartoon style, brand colors) ---------- */
+const ICONS = {
+  hollowBrick: `<svg viewBox="0 0 120 100"><rect x="10" y="30" width="100" height="50" rx="8" fill="#8455ef"/><rect x="26" y="45" width="20" height="20" rx="4" fill="#f8f9ff" opacity=".55"/><rect x="52" y="45" width="20" height="20" rx="4" fill="#f8f9ff" opacity=".55"/><rect x="78" y="45" width="20" height="20" rx="4" fill="#f8f9ff" opacity=".55"/></svg>`,
+  solidBrick: `<svg viewBox="0 0 120 100"><rect x="10" y="30" width="100" height="50" rx="8" fill="#6b38d4"/><rect x="10" y="30" width="100" height="12" rx="6" fill="#ffffff" opacity=".18"/></svg>`,
+  paver: `<svg viewBox="0 0 120 100"><g fill="#4648d4"><rect x="10" y="55" width="28" height="28" rx="4"/><rect x="46" y="55" width="28" height="28" rx="4"/><rect x="82" y="55" width="28" height="28" rx="4"/><rect x="28" y="20" width="28" height="28" rx="4" opacity=".8"/><rect x="64" y="20" width="28" height="28" rx="4" opacity=".8"/></g></svg>`,
+  ring: `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="55" rx="45" ry="30" fill="none" stroke="#8455ef" stroke-width="14"/><ellipse cx="60" cy="30" rx="45" ry="16" fill="#e9ddff" stroke="#8455ef" stroke-width="6"/></svg>`,
+  slab: `<svg viewBox="0 0 120 100"><rect x="8" y="40" width="104" height="20" rx="6" fill="#6b38d4"/><rect x="8" y="64" width="104" height="12" rx="4" fill="#cbc3d7"/></svg>`,
+  lintel: `<svg viewBox="0 0 120 100"><rect x="14" y="42" width="92" height="18" rx="4" fill="#4648d4"/><rect x="24" y="60" width="10" height="26" fill="#7b7486"/><rect x="86" y="60" width="10" height="26" fill="#7b7486"/></svg>`,
+  jcb: `<svg viewBox="0 0 120 100"><rect x="20" y="52" width="55" height="28" rx="6" fill="#8455ef"/><rect x="30" y="34" width="30" height="22" rx="4" fill="#6b38d4"/><circle cx="35" cy="84" r="10" fill="#494454"/><circle cx="70" cy="84" r="10" fill="#494454"/><path d="M75 50 L100 40 L108 55" stroke="#4648d4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M100 40 L96 62" stroke="#4648d4" stroke-width="6" stroke-linecap="round"/></svg>`,
+  truck: `<svg viewBox="0 0 120 100"><rect x="8" y="42" width="55" height="30" rx="4" fill="#6b38d4"/><path d="M63 50 h24 l14 14 v8 h-38 z" fill="#8455ef"/><circle cx="28" cy="80" r="10" fill="#494454"/><circle cx="88" cy="80" r="10" fill="#494454"/><rect x="70" y="56" width="14" height="10" fill="#e9ddff" opacity=".7"/></svg>`,
+  earthwork: `<svg viewBox="0 0 120 100"><path d="M10 78 Q35 40 60 78 Q85 40 110 78 Z" fill="#8455ef"/><circle cx="90" cy="30" r="10" fill="#e9ddff"/></svg>`,
+  leveling: `<svg viewBox="0 0 120 100"><rect x="10" y="65" width="100" height="14" rx="4" fill="#cbc3d7"/><rect x="20" y="40" width="18" height="25" rx="3" fill="#6b38d4"/><rect x="50" y="30" width="18" height="35" rx="3" fill="#4648d4"/><rect x="80" y="48" width="18" height="17" rx="3" fill="#8455ef"/></svg>`,
+  transport: `<svg viewBox="0 0 120 100"><rect x="6" y="46" width="70" height="26" rx="4" fill="#4648d4"/><path d="M76 52 h22 l12 12 v8 h-34 z" fill="#6b38d4"/><circle cx="26" cy="80" r="9" fill="#494454"/><circle cx="90" cy="80" r="9" fill="#494454"/></svg>`,
+  clearing: `<svg viewBox="0 0 120 100"><rect x="16" y="55" width="90" height="12" rx="4" fill="#cbc3d7"/><path d="M30 55 L40 25 L50 55 Z" fill="#8455ef"/><path d="M70 55 L80 20 L90 55 Z" fill="#6b38d4"/></svg>`,
+};
+
+/* ---------- Data ---------- */
+const products = [
+  { icon: 'hollowBrick', name: 'Hollow Bricks', desc: 'Lightweight, thermally efficient blocks for modern partition walls.' },
+  { icon: 'solidBrick', name: 'Solid Bricks', desc: 'High-density blocks for load-bearing and heavy-duty structures.' },
+  { icon: 'paver', name: 'Paver Blocks', desc: 'Interlocking pavers for driveways, walkways, and courtyards.' },
+  { icon: 'ring', name: 'Concrete Rings', desc: 'Precast rings for wells, drainage, and utility chambers.' },
+  { icon: 'slab', name: 'Cover Slabs', desc: 'Durable precast slabs for chamber and drain covers.' },
+  { icon: 'lintel', name: 'Lintels', desc: 'Reinforced lintels sized for doors, windows, and openings.' },
+];
+
+const services = [
+  { icon: 'jcb', name: 'JCB Excavation', desc: 'Precision digging and excavation for foundations and trenches.' },
+  { icon: 'earthwork', name: 'Earthwork', desc: 'Cut, fill, and grading work for site development.' },
+  { icon: 'leveling', name: 'Land Leveling', desc: 'Even, compacted ground ready for construction.' },
+  { icon: 'truck', name: 'Eicher Truck Service', desc: 'Heavy-duty trucks for bulk material and equipment moves.' },
+  { icon: 'transport', name: 'Material Transportation', desc: 'On-time delivery of bricks, soil, and aggregates.' },
+  { icon: 'clearing', name: 'Site Clearing', desc: 'Fast, thorough clearing to get your site build-ready.' },
+];
+
+const gallery = [
+  { icon: 'hollowBrick', name: 'Hollow Bricks' },
+  { icon: 'solidBrick', name: 'Solid Bricks' },
+  { icon: 'paver', name: 'Paver Blocks' },
+  { icon: 'ring', name: 'Concrete Rings' },
+  { icon: 'jcb', name: 'JCB Excavation' },
+  { icon: 'truck', name: 'Eicher Truck Service' },
+];
+
+function cardHTML(item, withBtn) {
+  return `
+  <div class="bg-white rounded-2xl border border-outline-variant/60 p-7 card-lift reveal">
+    <div class="w-20 h-20 mb-5">${ICONS[item.icon]}</div>
+    <h3 class="font-display font-bold text-lg text-on-surface mb-2">${item.name}</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed mb-4">${item.desc}</p>
+    ${withBtn ? `<a href="#contact" class="inline-flex items-center gap-1 text-primary text-sm font-semibold hover:gap-2 transition-all">Enquire Now <span class="material-symbols-outlined text-base">arrow_forward</span></a>` : ''}
+  </div>`;
+}
+
+document.getElementById('products-grid').innerHTML = products.map(p => cardHTML(p, true)).join('');
+document.getElementById('services-grid').innerHTML = services.map(s => cardHTML(s, false)).join('');
+document.getElementById('gallery-grid').innerHTML = gallery.map(g => `
+  <div class="bg-white rounded-2xl border border-outline-variant/60 overflow-hidden card-lift reveal">
+    <div class="aspect-square bg-surface-container-low flex items-center justify-center p-8">${ICONS[g.icon]}</div>
+    <div class="p-4 text-center"><h3 class="font-display font-semibold text-on-surface">${g.name}</h3></div>
+  </div>`).join('');
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+menuBtn.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  menuBtn.setAttribute('aria-expanded', menuOpen);
+  menuBtn.querySelector('span').textContent = menuOpen ? 'close' : 'menu';
+  mobileMenu.style.maxHeight = menuOpen ? mobileMenu.scrollHeight + 'px' : '0px';
+  mobileMenu.style.opacity = menuOpen ? '1' : '0';
+});
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.querySelector('span').textContent = 'menu';
+    mobileMenu.style.maxHeight = '0px';
+    mobileMenu.style.opacity = '0';
+  });
+});
+
+/* ---------- Active nav highlighting ---------- */
+const sections = ['home','about','products','services','contact'].map(id => document.getElementById(id));
+const navLinks = document.querySelectorAll('.nav-link');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === entry.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+sections.forEach(s => s && io.observe(s));
+
+/* ---------- Scroll reveal ---------- */
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealIO.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+</script>
+</body>
+</html>
